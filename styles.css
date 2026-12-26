@@ -1,0 +1,45 @@
+@font-face{font-family:Familjen;src:url(fonts/familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--verde:#234a38;--claro:#fff4e4;--rosa:#f3d3c8;--hueso:#efedea;--tinta:#1a1a17;--negro:#17110e;--m:20px}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 18px/1.5 Familjen,system-ui,sans-serif;color:var(--tinta);background:var(--verde);-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}
+h1,h2{font-weight:600;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+p{text-wrap:pretty}
+.entrada{color:var(--claro);padding:max(28px,env(safe-area-inset-top)) var(--m) 32px}
+h1{font-size:clamp(42px,12.4vw,60px)}
+.entrada p{margin-top:18px;max-width:34em}
+.pieza{padding-bottom:72px}
+.pieza--estetica{background:var(--rosa)}
+.pieza--pelu{background:var(--hueso)}
+.ventana{display:block}
+.dicho{padding:36px var(--m) 0}
+.dicho h2,.tuya h2{font-size:clamp(32px,8.8vw,46px)}
+.dicho p,.tuya p{margin-top:14px;max-width:32em}
+.boton{display:flex;align-items:center;justify-content:center;min-height:58px;margin-top:24px;padding:0 26px;font-weight:600;font-size:19px;text-decoration:none;color:#fff;background:var(--verde);transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.boton:active{transform:scale(.975)}
+.pieza--pelu .boton{background:var(--negro)}
+.boton:focus-visible,.ventana:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.llega{margin:52px var(--m) 0 auto;width:76%}
+.pieza--pelu .llega{margin:52px auto 0 var(--m);width:84%}
+.llega figcaption{margin-top:12px;font-size:16px;line-height:1.35}
+.tuya{color:var(--claro);padding:72px var(--m) calc(40px + env(safe-area-inset-bottom))}
+.tuya .boton{background:var(--claro);color:var(--verde)}
+.tuya .firma{margin-top:22px;font-weight:600}
+.tuya .nota{margin-top:44px;font-size:16px;line-height:1.45;opacity:.8}
+@media (min-width:860px){
+  :root{--m:clamp(40px,6vw,104px)}
+  .entrada{padding-top:72px;padding-bottom:64px;display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end}
+  h1{font-size:clamp(60px,7vw,108px)}
+  .entrada p{margin:0 0 8px;font-size:20px}
+  .pieza{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr) minmax(0,300px);gap:clamp(32px,5vw,80px);padding:0 var(--m) 0 0;align-items:center}
+  .pieza--pelu{grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,420px);padding:0 0 0 var(--m)}
+  .pieza--pelu .ventana{order:3}.pieza--pelu .dicho{order:2}.pieza--pelu .llega{order:1}
+  .dicho{padding:0}
+  .dicho h2,.tuya h2{font-size:clamp(40px,4vw,60px)}
+  .boton{display:inline-flex}
+  .pieza .llega,.pieza--pelu .llega{margin:0;width:100%}
+  .tuya{padding-top:112px}.tuya h2{max-width:14em}
+}
+@media (hover:hover){.boton:hover{text-decoration:underline;text-underline-offset:5px}}
+@media (prefers-reduced-motion:reduce){.boton{transition:none}}
